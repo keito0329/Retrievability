@@ -1,0 +1,47 @@
+# Git
+.git
+
+# Python
+.venv
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+cache*
+
+# Large data & artifacts
+data/
+artifacts/
+results/
+models/
+llama_modelsave/
+unsloth_compiled_cache/
+wheels/
+logs/
+*.log
+
+# Third-party repos (current path)
+third_party/
+
+# Legacy root-level names (old structure / symlinks on mount)
+BSARec/
+liger/
+ID_generation/
+hfdataset/
+reviews/
+
+# Legacy root-level symlinks pointing into artifacts/
+outputs/
+genqueries/
+peruser_metrics/
+eval_results/
+bm25_indexes/
+
+# Misc
+wandb/
+output/
+figures/
+notebooks/

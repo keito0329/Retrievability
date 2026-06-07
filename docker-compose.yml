@@ -1,0 +1,98 @@
+services:
+  gloss:
+    build:
+      context: .
+      target: app
+    image: gloss:uv
+    container_name: gloss-dev
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /app
+    environment:
+      HF_HOME: /cache/huggingface
+      HOME: /tmp
+      MPLBACKEND: Agg
+      MPLCONFIGDIR: /tmp/matplotlib
+      PYTHONPATH: /app
+      UV_CACHE_DIR: /cache/uv
+      WANDB_PROJECT: glosstune-proj
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - .:/app
+      - uv-cache:/cache/uv
+      - hf-cache:/cache/huggingface
+    command: bash
+    stdin_open: true
+    tty: true
+
+  gloss-tune:
+    profiles:
+      - tune
+    build:
+      context: .
+      target: tune
+    image: gloss:tune
+    container_name: gloss-tune
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /app
+    environment:
+      HF_HOME: /cache/huggingface
+      HOME: /tmp
+      MPLBACKEND: Agg
+      MPLCONFIGDIR: /tmp/matplotlib
+      PYTHONPATH: /app
+      UV_CACHE_DIR: /cache/uv
+      WANDB_PROJECT: glosstune-proj
+      LOGNAME: user
+      USER: user
+      TORCHINDUCTOR_CACHE_DIR: /tmp/torchinductor
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - .:/app
+      - uv-cache:/cache/uv
+      - hf-cache:/cache/huggingface
+    command: bash
+    stdin_open: true
+    tty: true
+
+  bsarec:
+    image: gloss:uv
+    container_name: bsarec-run
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /app/third_party/BSARec/src
+    environment:
+      HF_HOME: /cache/huggingface
+      HOME: /tmp
+      MPLBACKEND: Agg
+      MPLCONFIGDIR: /tmp/matplotlib
+      PYTHONPATH: /app/third_party/BSARec/src
+      UV_CACHE_DIR: /cache/uv
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - .:/app
+      - uv-cache:/cache/uv
+      - hf-cache:/cache/huggingface
+    command: bash
+    stdin_open: true
+    tty: true
+
+volumes:
+  uv-cache:
+  hf-cache:

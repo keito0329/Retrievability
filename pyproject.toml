@@ -1,0 +1,84 @@
+[project]
+name = "gloss"
+version = "0.1.0"
+description = "GLoSS: Generative Language Models with Semantic Search for Sequential Recommendation"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "accelerate==1.5.2",
+    "autofaiss==2.17.0",
+    "beautifulsoup4==4.13.3",
+    "bm25s==0.2.13",
+    "cbor==1.0.0",
+    "cbor2==5.6.5",
+    "cramjam==2.9.1",
+    "datasets==3.4.1",
+    "embedding-reader==1.7.0",
+    "faiss-cpu==1.11.0",
+    "fastparquet==2024.11.0",
+    "fire==0.5.0",
+    "fsspec==2024.12.0",
+    "huggingface-hub==0.29.3",
+    "ijson==3.3.0",
+    "inscriptis==2.6.0",
+    "ir-datasets==0.5.9",
+    "lxml==5.3.1",
+    "lz4==4.4.3",
+    "matplotlib==3.10.1",
+    "numba==0.61.0",
+    "numpy==1.26.4",
+    "optuna==4.3.0",
+    "orjson==3.10.15",
+    "pandas==2.2.3",
+    "pillow==11.1.0",
+    "protobuf==3.20.3",
+    "pyarrow==15.0.2",
+    "pystemmer==2.0.1",
+    "pyyaml==6.0.2",
+    "ranx==0.3.20",
+    "regex==2024.11.6",
+    "requests==2.32.3",
+    "retriv==0.2.3",
+    "safetensors==0.5.3",
+    "scikit-learn==1.6.1",
+    "scipy==1.15.2",
+    "seaborn==0.13.2",
+    "sentence-transformers==3.4.1",
+    "sentencepiece==0.2.0",
+    "tabulate==0.9.0",
+    "tokenizers==0.21.1",
+    "torch==2.6.0",
+    "tqdm==4.67.1",
+    "transformers==4.49.0",
+    "trec-car-tools==2.6",
+    "typing-extensions==4.12.2",
+    "unidecode==1.4.0",
+    "unlzw3==0.2.3",
+    "warc3-wet==0.2.5",
+    "warc3-wet-clueweb09==0.2.5",
+    "xxhash==3.5.0",
+    "zlib-state==0.1.9",
+]
+
+[project.optional-dependencies]
+tune = [
+    "bitsandbytes==0.45.3; platform_system == 'Linux'",
+    "cut-cross-entropy==25.1.1; platform_system == 'Linux'",
+    "diffusers==0.32.2",
+    "hf-transfer==0.1.9",
+    "peft==0.14.0",
+    "torchvision==0.21.0",
+    "trl==0.15.2",
+    "tyro==0.9.17",
+    "unsloth==2025.2.15; platform_system == 'Linux'",
+    "unsloth-zoo==2025.2.7; platform_system == 'Linux'",
+    "wandb==0.19.10",
+    "xformers==0.0.29.post3; platform_system == 'Linux'",
+]
+notebook = [
+    "ipykernel==6.29.5",
+    "ipywidgets==8.1.5",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,116 @@
+datasets:
+  beauty:
+    meta_corpus: data/processed/beauty/meta_corpus.json
+    hf_genqueries: artifacts/raw/genqueries/beauty
+    bsarec_txt: third_party/BSARec/src/data/gloss/gloss_beauty.txt
+    bsarec_maps: third_party/BSARec/src/data/gloss/gloss_beauty_maps
+  toys:
+    meta_corpus: data/processed/toys/meta_corpus.json
+    hf_genqueries: artifacts/raw/genqueries/toys
+    bsarec_txt: third_party/BSARec/src/data/gloss/gloss_toys.txt
+    bsarec_maps: third_party/BSARec/src/data/gloss/gloss_toys_maps
+  sports:
+    meta_corpus: data/processed/sports/meta_corpus.json
+    hf_genqueries: artifacts/raw/genqueries/sports
+    bsarec_txt: third_party/BSARec/src/data/gloss/gloss_sports.txt
+    bsarec_maps: third_party/BSARec/src/data/gloss/gloss_sports_maps
+  ml1m:
+    meta_corpus: data/processed/ml1m/meta_corpus.json
+    hf_genqueries: artifacts/raw/genqueries/ml1m
+    bsarec_txt: third_party/BSARec/src/data/gloss/gloss_ml1m.txt
+    bsarec_maps: third_party/BSARec/src/data/gloss/gloss_ml1m_maps
+  steam:
+    meta_corpus: data/processed/steam/meta_corpus.json
+    hf_genqueries: artifacts/raw/genqueries/steam
+    bsarec_txt: third_party/BSARec/src/data/gloss/gloss_steam.txt
+    bsarec_maps: third_party/BSARec/src/data/gloss/gloss_steam_maps
+
+models:
+  GLoSS-1b-BM25:
+    protocol: hf
+    hit_path: "artifacts/raw/peruser_metrics/gloss/bm25/{dataset}/llama-1b/{dataset}_test_llama-1b.jsonl"
+    pred_path: null
+  GLoSS-3b-BM25:
+    protocol: hf
+    hit_path: "artifacts/raw/peruser_metrics/gloss/bm25/{dataset}/llama-3b/{dataset}_test_llama-3b.jsonl"
+    pred_path: null
+  GLoSS-8b-BM25:
+    protocol: hf
+    hit_path: "artifacts/raw/peruser_metrics/gloss/bm25/{dataset}/llama-8b/{dataset}_test_llama-8b.jsonl"
+    pred_path: null
+  GLoSS-1b-Dense:
+    protocol: hf
+    hit_path: "artifacts/raw/peruser_metrics/gloss/dense/e5-small-v2/{dataset}/llama-1b/{dataset}_test_llama-1b.jsonl"
+    pred_path: null
+  GLoSS-8b-Dense:
+    protocol: hf
+    hit_path: "artifacts/raw/peruser_metrics/gloss/dense/e5-small-v2/{dataset}/llama-8b/{dataset}_test_llama-8b.jsonl"
+    pred_path: null
+  # GLoSS with filter_seen=True (idrec protocol) — re-implementation, not original paper reproduction
+  GLoSS-1b-BM25-fs:
+    protocol: idrec
+    hit_path: "artifacts/raw/peruser_metrics/gloss/bm25_filtered/{dataset}/llama-1b/{dataset}_test_llama-1b.jsonl"
+    pred_path: null
+  GLoSS-8b-BM25-fs:
+    protocol: idrec
+    hit_path: "artifacts/raw/peruser_metrics/gloss/bm25_filtered/{dataset}/llama-8b/{dataset}_test_llama-8b.jsonl"
+    pred_path: null
+  GLoSS-1b-Dense-fs:
+    protocol: idrec
+    hit_path: "artifacts/raw/peruser_metrics/gloss/dense_filtered/intfloat_e5-small-v2/{dataset}/llama-1b/{dataset}_test_llama-1b.jsonl"
+    pred_path: null
+  GLoSS-8b-Dense-fs:
+    protocol: idrec
+    hit_path: "artifacts/raw/peruser_metrics/gloss/dense_filtered/intfloat_e5-small-v2/{dataset}/llama-8b/{dataset}_test_llama-8b.jsonl"
+    pred_path: null
+  SASRec:
+    protocol: idrec
+    hit_path: "artifacts/raw/peruser_metrics/idrec/SASRec/test_top100/{dataset}_test.jsonl"
+    pred_path: "artifacts/raw/peruser_metrics/idrec/SASRec/test_top100/{dataset}_predictions.jsonl"
+  BSARec:
+    protocol: idrec
+    hit_path: "artifacts/raw/peruser_metrics/idrec/BSARec/test_top100/{dataset}_test.jsonl"
+    pred_path: "artifacts/raw/peruser_metrics/idrec/BSARec/test_top100/{dataset}_predictions.jsonl"
+
+# Metadata text fields used as BM25 query / corpus text
+nlang_fields:
+  - field: title
+    prefix: "Title: "
+  # Uncomment to include additional fields
+  # - field: brand
+  #   prefix: "Brand: "
+  # - field: category
+  #   prefix: "Category: "
+
+search:
+  ks: [5, 10, 20, 50]
+  anchor_positions: [1, 2, 3, 4, 5]
+  top_m: 500           # neighbors stored per anchor item in cache
+  # Per-protocol filter_seen defaults
+  filter_seen_hf: false
+  filter_seen_idrec: true
+
+dense:
+  enabled: auto        # "auto" | true | false  (auto = use if sentence-transformers available)
+  encoder: "intfloat/e5-small-v2"
+  batch_size: 256
+
+# Pre-computed Dense-LIS per-user hit files (K=5 only)
+dense_lis:
+  e5-small-v2:
+    path: "artifacts/raw/peruser_metrics/lis/intfloat/e5-small-v2/{dataset}.jsonl"
+    available_ks: [5]
+  e5-base-v2:
+    path: "artifacts/raw/peruser_metrics/lis/intfloat/e5-base-v2/{dataset}.jsonl"
+    available_ks: [5]
+
+controls:
+  random_anchor:
+    enabled: true
+    seeds: [0, 1, 2, 3, 4]
+
+cache:
+  dir: artifacts/raw/outputs/search_cache
+
+output:
+  dir: artifacts/raw/outputs/search_explainability

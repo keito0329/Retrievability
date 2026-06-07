@@ -1,0 +1,49 @@
+# Large data & generated artifacts
+data/
+artifacts/
+llama_modelsave/
+models/
+
+# External repos & caches (not tracked; use third_party/ dir directly)
+third_party/
+wheels/
+unsloth_compiled_cache/
+
+# Experiment results & W&B logs
+results/
+wandb/
+
+# TIGER / LIGER / GLoSS specific (not tracked)
+src/deprecated/
+src/gloss/generation/
+src/gloss/training/
+src/gloss/idrec/
+src/gloss/retrieval/
+src/gloss/baselines/lis_dense.py
+configs/finetune/
+analysis/router_features.py
+analysis/tiger_bm25_overlap.py
+analysis/search_explainability.py
+analysis/text_retrievable_decomposition.py
+analysis/position_searchability_*.py
+analysis/aggregate_normalized_*.py
+scripts/compare_gloss_fields.sh
+scripts/run_evaluation.sh
+scripts/run_normalized_*.sh
+scripts/run_search_gated_utility_ranker.sh
+scripts/run_sasrec_search_gate.sh
+scripts/run_steam_pipeline.sh
+envs/glosstune.yml
+figures/IDbasedvsGLoSS.png
+figures/LLMbasedvsGLoSS.png
+figures/compact-teaser.png
+
+# Logs
+*.log
+logs/
+
+# Python
+.venv/
+*.py[cod]
+__pycache__/
+cache*
