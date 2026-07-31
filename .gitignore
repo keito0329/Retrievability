@@ -39,6 +39,15 @@ figures/IDbasedvsGLoSS.png
 figures/LLMbasedvsGLoSS.png
 figures/compact-teaser.png
 
+# AI-generated summary / report docs (Claude, Codex, etc.)
+*_summary.md
+*_SUMMARY.md
+SUMMARY.md
+PROJECT_LAYOUT.md
+src/MODULE_MAP.md
+results_summary.md
+.claude/
+
 # Logs
 *.log
 logs/
